@@ -1,0 +1,19 @@
+{
+    "<user-id-1>": {
+        "only message when online" : false,
+        "enable dm" : false,
+        "enabled servers" : [
+            "<server-id-1>",
+            ...
+        ],
+        "enabled world events" : [
+            "Prelude to Annihilation",
+            ...
+        ],
+        "tags" : [
+            [95, -1],
+            [33, 60]
+        ]
+    },
+    "<user-id-n>": ...
+}
