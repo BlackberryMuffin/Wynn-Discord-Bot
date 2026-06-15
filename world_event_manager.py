@@ -1,12 +1,14 @@
+from typing import Any
+
 import requests
-from datetime import datetime, timezone
-from json import dumps, loads
+from datetime import datetime
+from json import loads
 from time import sleep
 from os.path import exists as path_exists
 import threading
 from utils.file_stuff import read_file, write_file_safe
 
-def format_wevent(params:dict):
+def format_wevent(params: dict[str, dict[Any, Any]]) -> str:
     return \
 f"# {params["name"]}"+\
 f"\n_{params["lore"]}_"+\
@@ -31,11 +33,13 @@ def chaos() -> dict[str, str]:
         if debugging else
         {e["internalName"]:(e, e.pop("internalName"))[0] for e in requests.get(url).json()}
     )
+
     strings = {}
     for name in cur:
         ### convert string timestamps to unix timestamps, with None turning into -infinity
         if cur[name]["schedule"]:
             cur[name]["schedule"] = int(datetime.fromisoformat(cur[name]["schedule"]).timestamp())
+
         ### checks if the scheduling a given event is new and if it is, saves a derived discord-formatted string to `strings`
         if (debugging or prev) and cur[name]["schedule"] is not None and (
             name not in prev or
