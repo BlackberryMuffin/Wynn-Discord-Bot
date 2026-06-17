@@ -1,5 +1,6 @@
 {
     "<user-id-1>": {
+        "enabled" : true,
         "only message when online" : false,
         "enable dm" : false,
         "enabled servers" : [
