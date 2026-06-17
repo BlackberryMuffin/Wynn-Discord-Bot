@@ -56,7 +56,7 @@ def wevent_loop():
     while True:
         strings = get_events(debugging=debugging)
         if debugging:
-            #print(("\n" * 5).join(strings.values()))
+            print(("\n" * 5).join(strings.values()))
             break
         else:
             sleep(120)

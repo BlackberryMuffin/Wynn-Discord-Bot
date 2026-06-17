@@ -8,3 +8,4 @@ class MyClient(discord.Client):
         except discord.errors.NotFound:
             ### TODO add ERROR LOGGER
             pass
+
