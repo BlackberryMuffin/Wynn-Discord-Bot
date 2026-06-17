@@ -40,16 +40,21 @@ class SpecificGenericList(list):
         """ Return self+value. """
         if sum([isinstance(o, self.dtype) for o in value]) != len(value):
             raise TypeError
-        super().__add__(value)
+        out = type(self)(dtype=self.dtype)
+        out+=value
+        return out
 
     def __iadd__(self, value:Sequence[dtype]):  # real signature unknown
         """ Implement self+=value. """
         if sum([isinstance(o, self.dtype) for o in value]) != len(value):
             raise TypeError
-        super().__iadd__(value)
+        return super().__iadd__(value)
 
     def __setitem__(self, key:SupportsIndex, value:dtype):  # real signature unknown
         """ Set self[key] to value. """
         if not isinstance(value, self.dtype):
             raise TypeError
-        super().__setitem__(key, value)
+        return super().__setitem__(key, value)
+
+    def to_dict(self):
+        return [e.to_dict() if "to_dict" in dir(e) else e for e in self]

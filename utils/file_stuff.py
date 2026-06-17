@@ -3,8 +3,6 @@ from pathlib import Path
 import json
 from typing import Any
 
-from cookiecutter.utils import rmtree
-
 
 def _help_write_file(file_name:str, open_type:str, content:str, encode_json:bool) -> None:
     open(file_name, open_type, encoding="utf-8").\
