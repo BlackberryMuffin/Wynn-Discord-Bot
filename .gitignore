@@ -221,5 +221,7 @@ __marimo__/
 
 
 
-.TOKENS.json
-shutdown_resistance/
+/.TOKENS.json
+
+/shutdown_resistance/*
+!/shutdown_resistance/we_names.json
