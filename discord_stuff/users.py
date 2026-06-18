@@ -31,7 +31,7 @@ class Tags:
 
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, init=False)
 class User:
     class Settings:
         __slots__ = ("enabled", "we_messages_enabled", "enabled_wevents", "we_tags")
@@ -56,12 +56,14 @@ class User:
             if "we_messages_enabled" in data: self.we_messages_enabled:bool = data["we_messages_enabled"]
             if "enabled_wevents" in data: self.enabled_wevents += data["enabled_wevents"]
             if "we_tags" in data: self.we_tags += [Tags.WEventTag.factory(p_min=_min, p_max=_max) for _min, _max in data["we_tags"]]
-    uid:int
-    settings = Settings()
+
+    __slots__ = ("uid", "settings")
+    def __init__(self, uid: int) -> None:
+        object.__setattr__(self, "uid", uid)
+        object.__setattr__(self, "settings", User.Settings())
 
     def to_dict(self):
         return {
             "id":self.uid,
             "settings": self.settings.to_dict(),
         }
-
