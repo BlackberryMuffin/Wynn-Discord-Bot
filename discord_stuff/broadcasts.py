@@ -3,7 +3,6 @@ from src.world_events.help import FormattedWorldEvent
 from static_vars.discord_users import user_list
 
 
-#TODO add the range tag thingies
 async def broadcast_world_events_dm(client: MyClient, formatted_wevents: list[FormattedWorldEvent]):
     for user in user_list:
         print(f"the current user is: {user}")

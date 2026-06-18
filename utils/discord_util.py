@@ -1,3 +1,4 @@
+import time
 from dataclasses import dataclass
 from discord import Interaction, app_commands
 
@@ -14,3 +15,20 @@ class AutoComplete:
             for cur in self.source if current.lower() in self.source.lower()
         ] if any(isinstance(self.source, t) for t in [list,tuple,set]) else [
         ])[:25]
+
+async def respond_to_interaction(interaction: Interaction, msg :str, ephemeral=False):
+    cur_time = time.time()
+    list_to_send = []
+    while msg:
+        cur = msg[:2000].split("\n")
+        cur_combined = "\n".join(cur[:-1 if len(msg) > 2000 and msg[2000] != "\n" else None])
+        list_to_send.append(cur_combined)
+
+        msg = msg[len(cur_combined):]
+
+    await interaction.response.send_message(list_to_send[0], ephemeral=ephemeral)
+
+    for msg_segment in list_to_send[1:]:
+        await interaction.followup.send(msg_segment, ephemeral=ephemeral)
+
+    print(time.time() - cur_time)

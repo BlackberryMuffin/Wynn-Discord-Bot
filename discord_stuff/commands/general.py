@@ -3,8 +3,8 @@ from discord import app_commands, Client, Interaction
 
 from discord_stuff.users import User
 from static_vars.discord_users import get_user, schedule_save_users, ids
-from static_vars.word_event_storage import we_names
-from utils.discord_util import AutoComplete
+from static_vars.word_event_storage import we_names, we_all
+from utils.discord_util import AutoComplete, respond_to_interaction
 
 def commands_idk(client: Client):
     tree = app_commands.CommandTree(client=client)
@@ -72,19 +72,79 @@ def commands_idk(client: Client):
         name="list_subscribed_world_events",
         description="Lists all world events you are subscribed to",
     )
-    async def unsubscribe_from_world_event(interaction: Interaction) -> Any:
+    @app_commands.describe(
+        minimum_level="Minimum level the world events shown should be (Optional)",
+        maximum_level="Maximum level the world events shown should be (Optional)"
+    )
+    async def list_subscribed_world_events(
+            interaction: Interaction,
+            minimum_level: int = 0,
+            maximum_level: int = 999
+    ) -> Any:
         user:User = get_user(interaction.user.id)
         if not user.settings.enabled_wevents and not user.settings.we_tags:
-            return await interaction.response.send_message(
+            return await respond_to_interaction(interaction=interaction, msg=
+
                 f"# You have no subscribed world nor any active tags :pensive:"
             )
-        return await interaction.response.send_message(
-            f"# You're currently subscribed to the world events:\n### - {"\n### - ".join([we_names[event_id] for event_id in user.settings.enabled_wevents])}\n\n"+
+        enabled_world_events = [f"{event["name"]}   [{event["level"]}]" for event in we_all if event["internalName"] in user.settings.enabled_wevents and minimum_level <= event["level"] <= maximum_level]
+
+        return await respond_to_interaction(interaction=interaction, msg=
+
+            f"# You're currently subscribed to the world events:\n- {"\n- ".join(enabled_world_events)}\n\n"+
+
             f"# Your active tags are:\n### - {"\n### - ".join([str(tag) for tag in user.settings.we_tags])}"
         )
 
+    @tree.command(
+        name="list_unsubscribed_world_events",
+        description="Lists all world events you are not subscribed to (world events in a tag are not shown)"
+    )
+    @app_commands.describe(
+        minimum_level="Minimum level the world events shown should be (Optional)",
+        maximum_level="Maximum level the world events shown should be (Optional)"
+    )
+    async def list_unsubscribed_world_events(
+            interaction: Interaction,
+            minimum_level: int = 0,
+            maximum_level: int = 999
+    ) -> None:
+        user: User = get_user(interaction.user.id)
 
+        disabled_world_events = [f"{event["name"]}   [{event["level"]}]" for event in we_all if event["internalName"] not in user.settings.enabled_wevents and minimum_level <= event["level"] <= maximum_level]
 
+        if not user.settings.enabled_wevents:
+            await respond_to_interaction(interaction=interaction, msg=
+                f"# to enable world events, type /enable world_events"+ # TODO add enable/disable <feature> commands
+                f"# You are not subscribed to the world events:\n- {"\n- ".join(disabled_world_events)}"
+            )
+            return
+        await respond_to_interaction(interaction=interaction, msg=
+            f"# You are not subscribed to the world events:\n- {"\n- ".join(disabled_world_events)}"
+        )
 
+    @tree.command(
+        name="list_all_world_events",
+        description="Lists all world events"
+    )
+    @app_commands.describe(
+        minimum_level="Minimum level the world events shown should be (Optional, required with maximum_level)",
+        maximum_level="Maximum level the world events shown should be (Optional, required with minimum)level)"
+    )
+    async def list_all_world_events(
+            interaction: Interaction,
+            minimum_level: int = 0,
+            maximum_level: int = 999
+    ) -> None:
+        disabled_world_events = [f"{event["name"]}   [{event["level"]}]" for event in we_all if minimum_level <= event["level"] <= maximum_level]
+
+        await respond_to_interaction(interaction=interaction, msg=
+
+            f"# All world events:\n- {"\n- ".join(disabled_world_events)}"
+        )
+
+    # TODO something something lambda world event list function
+
+    # TODO commands to manage tags
 
     return tree

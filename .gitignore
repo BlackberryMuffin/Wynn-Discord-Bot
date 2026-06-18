@@ -225,3 +225,4 @@ __marimo__/
 
 /shutdown_resistance/*
 !/shutdown_resistance/we_names.json
+!/shutdown_resistance/we_info_all.json
