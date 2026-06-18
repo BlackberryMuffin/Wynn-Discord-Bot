@@ -3,7 +3,7 @@ from typing import Sequence, SupportsIndex
 
 
 @dataclass
-class SpecificGenericList(list):
+class SpecificGenericList[T](list[T]):
     dtype:type = None
     '''
     def __init__(self, seq:Sequence[dtype]=()):  # known special case of list.__init__

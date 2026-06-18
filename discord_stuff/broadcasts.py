@@ -1,6 +1,6 @@
 from discord_stuff.custom_client import MyClient
-from discord_stuff.users import user_list
 from src.world_events.help import FormattedWorldEvent
+from static_vars.discord_users import user_list
 
 
 #TODO add the range tag thingies
@@ -14,4 +14,4 @@ async def broadcast_world_events_dm(client: MyClient, formatted_wevents: list[Fo
         for event in formatted_wevents:
             if event.match_user_settings(user.settings):
                 print(f"sent\n\t{event.discord_string}\n")
-                await client.send_dm(user.id, event.discord_string)
+                await client.send_dm(user.uid, event.discord_string)
