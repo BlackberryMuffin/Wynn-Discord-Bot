@@ -1,5 +1,6 @@
 from discord import Intents
 
+from discord_stuff.commands import commands_idk
 from discord_stuff.custom_client import MyClient as Client
 from src.world_events.manager import wevent_loop
 from static_vars.tokens import DISCORD as token
@@ -12,6 +13,7 @@ client = Client(intents=intents)
 @client.event
 async def on_ready():
     print(f'We have logged in as {client.user}')
+    await commands_idk(client).sync()
     await wevent_loop(client)
 
 @client.event
