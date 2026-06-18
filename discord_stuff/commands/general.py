@@ -2,12 +2,20 @@ from typing import Any
 from discord import app_commands, Client, Interaction
 
 from discord_stuff.users import User
-from static_vars.discord_users import get_user, schedule_save_users
+from static_vars.discord_users import get_user, schedule_save_users, ids
 from static_vars.word_event_storage import we_names
 from utils.discord_util import AutoComplete
 
 def commands_idk(client: Client):
     tree = app_commands.CommandTree(client=client)
+
+    @tree.command(
+        name="shutdown",
+        description="Kill the bot!",
+    )
+    async def shutdown(interaction: Interaction) -> None:
+        if interaction.user.id in ids.values():
+            await client.close()
 
     @tree.command(
         name="subscribe_to_world_event",
