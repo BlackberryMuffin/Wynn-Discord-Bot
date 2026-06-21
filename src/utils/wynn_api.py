@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from static_vars.tokens import WYNN
+from src.static_vars.tokens import WYNN
 import requests
 
 from typing import Any, Iterable
@@ -9,7 +9,7 @@ from collections.abc import Callable
 def factory() -> Callable[[str], Iterable]:
     get_response = requests.get
     token = WYNN
-    def tmp(url:str) -> Iterable:
+    def tmp(url: str) -> Iterable:
         return get_response(
           url,
           headers={"Authorization": f"Bearer {token}"},

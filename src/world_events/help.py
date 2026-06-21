@@ -1,6 +1,6 @@
 from typing import Any
 
-from discord_stuff.users import User
+from src.discord_stuff.users import User
 
 
 class FormattedWorldEvent:
@@ -18,7 +18,7 @@ class FormattedWorldEvent:
             (f" at `{event["location"][0]["event"]["x"]} {event["location"][0]["event"]["y"]} {event["location"][0]["event"]["z"]}`" if len(event["location"])==1 else "")
         )
 
-    def match_user_settings(self, user_settings:User.Settings) -> bool:
+    def match_user_settings(self, user_settings: User.Settings) -> bool:
         return (
                 (self.internalName in user_settings.enabled_wevents) or
                 any(tag.min <= self.level <= tag.max for tag in user_settings.we_tags)

@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from utils.file_stuff import write_file_safe, read_file
+from src.utils.file_stuff import write_file_safe, read_file
 
 @dataclass(frozen=True)
 class FiledDict[K, V](dict[K, V]):

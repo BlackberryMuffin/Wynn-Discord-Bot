@@ -1,6 +1,6 @@
-from discord_stuff.custom_client import MyClient
+from src.discord_stuff.custom_client import MyClient
 from src.world_events.help import FormattedWorldEvent
-from static_vars.discord_users import user_list
+from src.static_vars.discord_users import user_list
 
 
 async def broadcast_world_events_dm(client: MyClient, formatted_wevents: list[FormattedWorldEvent]):

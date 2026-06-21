@@ -1,9 +1,9 @@
 import asyncio
 from time import time
 
-from discord_stuff.users import User, Tags
-from utils.file_stuff import write_file_safe, read_file
-from utils.specific_generics import SpecificGenericList
+from src.discord_stuff.users import User, Tags
+from src.utils.file_stuff import write_file_safe, read_file
+from src.utils.specific_generics import SpecificGenericList
 
 def load_users() -> list[User]:
     users: list[User] = SpecificGenericList(User)
@@ -16,8 +16,8 @@ def load_users() -> list[User]:
 
 
 time_between_saves=10; big_lenience=time_between_saves*5; small_lenience=time_between_saves*0.8
-active:bool = False
-last_save_attempt:float = 0
+active: bool = False
+last_save_attempt: float = 0
 def schedule_save_users() -> None:
     global active, last_save_attempt
 
@@ -47,15 +47,15 @@ def __save_users() -> None:
     active = False
     last_save_attempt = time()
 
-def get_user(uid:int) -> User:
-    existing_user:User|None = next((user for user in user_list if user.uid==uid), None)
+def get_user(uid: int) -> User:
+    existing_user: User|None = next((user for user in user_list if user.uid==uid), None)
     return (
         existing_user
         if existing_user else
         create_user(uid=uid)
     )
 
-def create_user(uid:int) -> User:
+def create_user(uid: int) -> User:
     new_user = User(uid=uid)
     user_list.append(new_user)
     return new_user

@@ -2,12 +2,12 @@ import asyncio
 
 from datetime import datetime
 
-from discord_stuff.broadcasts import broadcast_world_events_dm
-from discord_stuff.custom_client import MyClient
+from src.discord_stuff.broadcasts import broadcast_world_events_dm
+from src.discord_stuff.custom_client import MyClient
 from src.world_events.help import FormattedWorldEvent
-from utils.wynn_api import URLs, make_request
-from utils.file_stuff import read_file, write_file_safe
-from static_vars.word_event_storage import we_names, prev
+from src.utils.wynn_api import URLs, make_request
+from src.utils.file_stuff import read_file
+from src.static_vars.word_event_storage import we_names, prev
 
 def get_events(*, debugging=False) -> list[FormattedWorldEvent]:
     ### request the api contents and convert them to a native python object
@@ -15,9 +15,9 @@ def get_events(*, debugging=False) -> list[FormattedWorldEvent]:
     ### TODO there is currently no error handling for if the response is faulty or there is no response
     cur = (
 
-        {e["internalName"]:e for e in read_file(file_name="tmp_world_event_example.json", decode_json=True, decoding_fallback={})}
+        {e["internalName"]: e for e in read_file(file_name="tmp_world_event_example.json", decode_json=True, decoding_fallback={})}
         if debugging else
-        {e["internalName"]:e for e in make_request(URLs.world_events)}
+        {e["internalName"]: e for e in make_request(URLs.world_events)}
     )
     formatted_wevents = []
     for event_id, event in cur.items():

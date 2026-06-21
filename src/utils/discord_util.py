@@ -3,8 +3,8 @@ from dataclasses import dataclass
 from discord import Interaction, app_commands
 
 @dataclass(frozen=True)
-class AutoComplete:
-    source:dict[str, str]|list[str]|tuple[str]|set[str]
+class AutoComplete: # TODO? make this more readable i dont wanna refactor this myself. (yes yes you are good at python with comprehensions and ternaries mixed all together with other python stuff but i really dont wanna deal with reading stuff like this pls ok ty <3
+    source: dict[str, str] | list[str] | tuple[str] | set[str]
     async def __call__(self, interaction: Interaction, current: str) -> list[app_commands.Choice[str]]:
         print(type(self.source))
         return ([
@@ -32,3 +32,10 @@ async def respond_to_interaction(interaction: Interaction, msg :str, ephemeral=F
         await interaction.followup.send(msg_segment, ephemeral=ephemeral)
 
     print(time.time() - cur_time)
+
+### you can get those ids from a message: Message like this:
+#     server_id = message.guild.id
+#     channel_id = message.channel.id
+#     message_id = message.id
+def get_message_url(server_id: int, channel_id: int, message_id: int):
+    return f"https://discord.com/channels/{server_id}/{channel_id}/{message_id}"

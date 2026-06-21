@@ -1,10 +1,10 @@
 from typing import Any
 from discord import app_commands, Client, Interaction
 
-from discord_stuff.users import User
-from static_vars.discord_users import get_user, schedule_save_users, ids
-from static_vars.word_event_storage import we_names, we_all
-from utils.discord_util import AutoComplete, respond_to_interaction
+from src.discord_stuff.users import User
+from src.static_vars.discord_users import get_user, schedule_save_users, ids
+from src.static_vars.word_event_storage import we_names, we_all
+from src.utils.discord_util import AutoComplete, respond_to_interaction
 
 def commands_idk(client: Client):
     tree = app_commands.CommandTree(client=client)
@@ -23,13 +23,13 @@ def commands_idk(client: Client):
     )
     @app_commands.describe(world_event="The world event to be added")
     @app_commands.autocomplete(world_event=AutoComplete(we_names).__call__)
-    async def subscribe_to_world_event(interaction: Interaction, world_event:str) -> Any:
+    async def subscribe_to_world_event(interaction: Interaction, world_event: str) -> Any:
         if world_event not in we_names:
             return await interaction.response.send_message(
                 f"# Sorryyyyyy, but I've never heard of a world event called '{world_event}', try again!",
                 ephemeral=True
             )
-        user:User = get_user(interaction.user.id)
+        user: User = get_user(interaction.user.id)
         if world_event in user.settings.enabled_wevents:
             return await interaction.response.send_message(
                 f"# You were already subscribed to `{we_names[world_event]}` ! :D",
@@ -48,14 +48,14 @@ def commands_idk(client: Client):
     )
     @app_commands.describe(world_event="The world event to be removed")
     @app_commands.autocomplete(world_event=AutoComplete(we_names).__call__)
-    async def unsubscribe_from_world_event(interaction: Interaction, world_event:str) -> Any:
+    async def unsubscribe_from_world_event(interaction: Interaction, world_event: str) -> Any:
         if world_event not in we_names:
             return await interaction.response.send_message(
                 f"# Sorryyyyyy, but I've never heard of a world event called '{world_event}', try again!",
                 ephemeral=True
             )
-        user:User = get_user(interaction.user.id)
-        index:int = next((i for i, v in enumerate(user.settings.enabled_wevents) if v==world_event), None)
+        user: User = get_user(interaction.user.id)
+        index: int = next((i for i, v in enumerate(user.settings.enabled_wevents) if v==world_event), None)
         if index is None:
             return await interaction.response.send_message(
                 f"# You were not subscribed to `{we_names[world_event]}` in the first place... :face_with_spiral_eyes:",
@@ -81,7 +81,7 @@ def commands_idk(client: Client):
             minimum_level: int = 0,
             maximum_level: int = 999
     ) -> Any:
-        user:User = get_user(interaction.user.id)
+        user: User = get_user(interaction.user.id)
         if not user.settings.enabled_wevents and not user.settings.we_tags:
             return await respond_to_interaction(interaction=interaction, msg=
 
