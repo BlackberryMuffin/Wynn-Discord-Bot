@@ -1,6 +1,7 @@
 import time
 from dataclasses import dataclass
-from discord import Interaction, app_commands
+from discord import Interaction, app_commands, Message
+
 
 @dataclass(frozen=True)
 class AutoComplete: # TODO? make this more readable i dont wanna refactor this myself. (yes yes you are good at python with comprehensions and ternaries mixed all together with other python stuff but i really dont wanna deal with reading stuff like this pls ok ty <3
@@ -37,5 +38,8 @@ async def respond_to_interaction(interaction: Interaction, msg :str, ephemeral=F
 #     server_id = message.guild.id
 #     channel_id = message.channel.id
 #     message_id = message.id
-def get_message_url(server_id: int, channel_id: int, message_id: int):
+def get_message_url(server_id: int, channel_id: int, message_id: int) -> str:
     return f"https://discord.com/channels/{server_id}/{channel_id}/{message_id}"
+
+def get_message_url_from_message(msg: Message) -> str:
+    return get_message_url(msg.guild.id, msg.channel.id, msg.id)
