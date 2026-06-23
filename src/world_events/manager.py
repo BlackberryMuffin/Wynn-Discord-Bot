@@ -33,6 +33,16 @@ def get_events(*, debugging=False) -> list[FormattedWorldEvent]:
         if debugging or prev and ( event_id not in prev    or    prev[event_id] < event["schedule"] ):
             formatted_wevents.append(FormattedWorldEvent(event))
 
+    ### prevent bugged api scheduling (all schedules = null) from clearing prev
+    ### This is mostly to prevent double-pings for the same event
+    current_time = datetime.now().timestamp()
+    for event_id, scheduled_time in prev.items():
+        if scheduled_time > current_time:
+            if not event_id in cur:
+                cur[event_id] = {"schedule" : scheduled_time}
+            elif not not cur[event_id]["schedule"]:
+                cur[event_id]["schedule"] = scheduled_time
+
     ### re-set variables and then wait for 2 minutes
     prev.clear()
     prev.ior({k: v["schedule"] for k, v in cur.items() if v["schedule"]})

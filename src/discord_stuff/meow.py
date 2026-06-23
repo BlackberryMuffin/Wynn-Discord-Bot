@@ -16,15 +16,13 @@ client = Client(intents=intents)
 async def on_ready():
     await asyncio.gather(
         commands_idk(client).sync(),
-        wevent_loop(client)
+        wevent_loop(client),
     )
 
 @client.event
 async def on_message(message):
     if message.author == client.user:
         return
-
-    await client.send_dm(Stuff.loren.discord_id, "Henlo")
 
 class Stuff:
     class Person:

@@ -1,38 +1,71 @@
-import time
 from dataclasses import dataclass
 from discord import Interaction, app_commands, Message
 
 
+
 @dataclass(frozen=True)
-class AutoComplete: # TODO? make this more readable i dont wanna refactor this myself. (yes yes you are good at python with comprehensions and ternaries mixed all together with other python stuff but i really dont wanna deal with reading stuff like this pls ok ty <3
+class AutoComplete:
+    """
+    A class to be used for discord command auto-completion.
+    An object of this class could be called directly, but due to some checks in discord.py,
+    <object_name>.__call__ must instead be referenced explicitly.\n
+    It's intended for the use with @app_commands.autocomplete annotations like\n
+    - @app_commands.autocomplete(world_event=AutoComplete(<object with strings>).__call__)
+
+
+    Attributes
+    ----------
+    source : str
+        The source object to pull options from.\n
+        - Simply lists the values as they are for lists, tuples, sets, etc.
+        - For dicts, the value-strings are listed with the keys being the actual internal return value
+    """
+
+    ### The default, full set of options
     source: dict[str, str] | list[str] | tuple[str] | set[str]
+
     async def __call__(self, interaction: Interaction, current: str) -> list[app_commands.Choice[str]]:
-        print(type(self.source))
-        return ([
-            app_commands.Choice(name=ingame_name, value=internal_name)
-            for internal_name, ingame_name in self.source.items() if current.lower() in ingame_name.lower()
-        ] if isinstance(self.source, dict) else [
-            app_commands.Choice(name=cur, value=cur)
-            for cur in self.source if current.lower() in self.source.lower()
-        ] if any(isinstance(self.source, t) for t in [list,tuple,set]) else [
-        ])[:25]
+        out = []
+        if isinstance(self.source, dict):
+            out = [
+                app_commands.Choice(name=ingame_name, value=internal_name)
+                for internal_name, ingame_name in self.source.items() if current.lower() in ingame_name.lower()
+            ]
+        elif any(isinstance(self.source, t) for t in [list,tuple,set]):
+            out = [
+                app_commands.Choice(name=value, value=value)
+                for value in self.source if current.lower() in value.lower()
+            ]
+        return out [:25]
 
-async def respond_to_interaction(interaction: Interaction, msg :str, ephemeral=False):
-    cur_time = time.time()
-    list_to_send = []
-    while msg:
-        cur = msg[:2000].split("\n")
-        cur_combined = "\n".join(cur[:-1 if len(msg) > 2000 and msg[2000] != "\n" else None])
-        list_to_send.append(cur_combined)
 
-        msg = msg[len(cur_combined):]
 
+def split_up_message(message: str, *, max_length: int = 2000) -> tuple[str]:
+    messages_to_send = []
+    while message:
+        if len(message) <= max_length:
+            messages_to_send.append(message)
+            break
+        cur = message[:max_length].split("\n")
+        dump_last_element = (
+                message[max_length] != "\n" and
+                len(cur) > 1
+        )
+        cur_combined = "\n".join(cur[:-1 if dump_last_element else None])
+        messages_to_send.append(cur_combined)
+
+        message = message[len(cur_combined):]
+    return tuple(messages_to_send)
+
+
+
+async def respond_to_interaction(interaction: Interaction, msg :str, ephemeral=False) -> None:
+    list_to_send = split_up_message(msg)
     await interaction.response.send_message(list_to_send[0], ephemeral=ephemeral)
-
     for msg_segment in list_to_send[1:]:
         await interaction.followup.send(msg_segment, ephemeral=ephemeral)
 
-    print(time.time() - cur_time)
+
 
 ### you can get those ids from a message: Message like this:
 #     server_id = message.guild.id
