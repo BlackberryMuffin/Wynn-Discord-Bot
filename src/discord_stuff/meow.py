@@ -2,7 +2,7 @@ import asyncio
 
 from discord import Intents
 
-from src.discord_stuff.commands.general import commands_idk
+from src.discord_stuff import setup_commands
 from src.discord_stuff.custom_client import MyClient as Client
 from src.world_events.manager import wevent_loop
 from src.static_vars.tokens import DISCORD as token
@@ -15,7 +15,7 @@ client = Client(intents=intents)
 @client.event
 async def on_ready():
     await asyncio.gather(
-        commands_idk(client).sync(),
+        setup_commands.initialize(client).sync(),
         wevent_loop(client),
     )
 

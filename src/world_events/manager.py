@@ -7,12 +7,11 @@ from src.discord_stuff.custom_client import MyClient
 from src.world_events.help import FormattedWorldEvent
 from src.utils.wynn_api import URLs, make_request
 from src.utils.file_stuff import read_file
-from src.static_vars.word_event_storage import we_names, prev
+from src.static_vars.word_event_storage import we_names, prev, we_all
 
 def get_events(*, debugging=False) -> list[FormattedWorldEvent]:
     ### request the api contents and convert them to a native python object
     ### then turns the contents into a dict, to account for possible shuffling
-    ### TODO there is currently no error handling for if the response is faulty or there is no response
     cur = (
 
         {e["internalName"]: e for e in read_file(file_name="tmp_world_event_example.json", decode_json=True, decoding_fallback={})}
@@ -47,6 +46,8 @@ def get_events(*, debugging=False) -> list[FormattedWorldEvent]:
     prev.clear()
     prev.ior({k: v["schedule"] for k, v in cur.items() if v["schedule"]})
     prev.save_file()
+    we_all.ior(cur)
+    we_all.save_file()
     we_names.save_file()
     return formatted_wevents
 

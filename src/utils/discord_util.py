@@ -1,42 +1,38 @@
-from dataclasses import dataclass
+from typing import Callable, Any, Coroutine, Awaitable
+
 from discord import Interaction, app_commands, Message
+from discord.app_commands import Choice
 
 
-
-@dataclass(frozen=True)
-class AutoComplete:
+def auto_complete(source: dict[str, str] | list[str] | tuple[str] | set[str])\
+        -> Callable[[Interaction, str], Coroutine[Any, Any, list[Choice[str]]]]:
+    print(source)
     """
-    A class to be used for discord command auto-completion.
-    An object of this class could be called directly, but due to some checks in discord.py,
-    <object_name>.__call__ must instead be referenced explicitly.\n
-    It's intended for the use with @app_commands.autocomplete annotations like\n
-    - @app_commands.autocomplete(world_event=AutoComplete(<object with strings>).__call__)
+    A generator function, returning a function to be used for discord command auto-completion.
+    The returned function is intended for the use with @app_commands.autocomplete annotations like\n
+    - @app_commands.autocomplete(world_event=auto_complete(<object with strings>))
+    Args:
+        source (source: dict[str, str] | list[str] | tuple[str] | set[str]:
+            The source object to pull options from.
 
-
-    Attributes
-    ----------
-    source : str
-        The source object to pull options from.\n
-        - Simply lists the values as they are for lists, tuples, sets, etc.
-        - For dicts, the value-strings are listed with the keys being the actual internal return value
+            - Simply lists the values as they are for lists, tuples, sets, etc.
+            - For dicts, the value-strings are listed with the keys being the actual internal return value
     """
-
-    ### The default, full set of options
-    source: dict[str, str] | list[str] | tuple[str] | set[str]
-
-    async def __call__(self, interaction: Interaction, current: str) -> list[app_commands.Choice[str]]:
+    async def result_function(interaction: Interaction, current: str) -> list[app_commands.Choice[str]]:
+        print(1, source)
         out = []
-        if isinstance(self.source, dict):
+        if isinstance(source, dict):
             out = [
                 app_commands.Choice(name=ingame_name, value=internal_name)
-                for internal_name, ingame_name in self.source.items() if current.lower() in ingame_name.lower()
+                for internal_name, ingame_name in source.items() if current.lower() in ingame_name.lower()
             ]
-        elif any(isinstance(self.source, t) for t in [list,tuple,set]):
+        elif any(isinstance(source, t) for t in [list,tuple,set]):
             out = [
                 app_commands.Choice(name=value, value=value)
-                for value in self.source if current.lower() in value.lower()
+                for value in source if current.lower() in value.lower()
             ]
         return out [:25]
+    return result_function
 
 
 

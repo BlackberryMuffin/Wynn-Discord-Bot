@@ -1,5 +1,5 @@
-[
-    {
+{
+    "822c3aab": {
         "name": "Haywire Defender",
         "internalName": "822c3aab",
         "lore": "What instructions the old constructs were given have been long forgotten, and now they attack all that come across their path with indiscriminate hatred.",
@@ -40,7 +40,7 @@
         ],
         "schedule": null
     },
-    {
+    "684f6dbd": {
         "name": "Approaching Raid",
         "internalName": "684f6dbd",
         "lore": "Sieges from undead forces are all but uncommon to soldiers of Wynn.",
@@ -79,9 +79,9 @@
                 "spawnRadius": 15
             }
         ],
-        "schedule": "2026-06-14T10:41:00+00:00"
+        "schedule": 1782271020
     },
-    {
+    "7bb39bb7": {
         "name": "Skittering Spiders",
         "internalName": "7bb39bb7",
         "lore": "A swarm of spiders have made a home among the mushrooms, deep in the Nivla Woods.",
@@ -122,9 +122,9 @@
                 "spawnRadius": 12
             }
         ],
-        "schedule": "2026-06-14T10:41:00+00:00"
+        "schedule": 1782271020
     },
-    {
+    "b160c4d0": {
         "name": "Arachnid Ambush",
         "internalName": "b160c4d0",
         "lore": "Some broods of spiders lie in wait for a meal to fall into their jaws. Those who stray from the path often end up as an arachnid's dinner.",
@@ -189,7 +189,7 @@
         ],
         "schedule": null
     },
-    {
+    "3eb18e7c": {
         "name": "Overtaken Farm",
         "internalName": "3eb18e7c",
         "lore": "Scarecrows have begun scaring far more than pesky birds. Corruption has given these straw-men a newfound resentment for life.",
@@ -233,9 +233,9 @@
                 "spawnRadius": 8
             }
         ],
-        "schedule": null
+        "schedule": 1782271140
     },
-    {
+    "7f9027c1": {
         "name": "Encroaching Blaze",
         "internalName": "7f9027c1",
         "lore": "Corrupted forces gather to make the forests ash.",
@@ -279,9 +279,9 @@
                 "spawnRadius": 20
             }
         ],
-        "schedule": "2026-06-14T10:43:00+00:00"
+        "schedule": null
     },
-    {
+    "09ec1104": {
         "name": "Corrupted Spring",
         "internalName": "09ec1104",
         "lore": "Cursed magma rises to the surface from deep within the root network of the Corruption.",
@@ -328,7 +328,7 @@
         ],
         "schedule": null
     },
-    {
+    "7799c809": {
         "name": "Dark Deacons",
         "internalName": "7799c809",
         "lore": "A mysterious cult is gathering inside a cave, whispering furtive secrets and dark incantations.",
@@ -374,7 +374,7 @@
         ],
         "schedule": null
     },
-    {
+    "198fd616": {
         "name": "Encroaching Destruction",
         "internalName": "198fd616",
         "lore": "Corrupted forces gather to lay claim to their battlefields.",
@@ -461,7 +461,7 @@
         ],
         "schedule": null
     },
-    {
+    "fb7d73c4": {
         "name": "Necromantic Site",
         "internalName": "fb7d73c4",
         "lore": "The emergence of the Corruption in Wynn has turned once solemn graveyards into rotten armies.",
@@ -513,7 +513,7 @@
         ],
         "schedule": null
     },
-    {
+    "0d7134e4": {
         "name": "Encroaching Misery",
         "internalName": "0d7134e4",
         "lore": "Corrupted forces gather to revel in their conquest.",
@@ -581,7 +581,7 @@
         ],
         "schedule": null
     },
-    {
+    "9eb85d6c": {
         "name": "Risen Return",
         "internalName": "9eb85d6c",
         "lore": "A true death is rare in Wynn, for the corruption forbids any real demise.",
@@ -630,7 +630,7 @@
         ],
         "schedule": null
     },
-    {
+    "1c622fe3": {
         "name": "Tainted Shoreline",
         "internalName": "1c622fe3",
         "lore": "Corruption's grasp stretches to even the furthest bounds of the Wynn Province. Though it is a myth that Corruption cannot pass through great bodies of water like the ocean, the kernel of truth is that it struggles to cross the gap, to the relief of all who live off shore.",
@@ -671,9 +671,9 @@
                 "spawnRadius": 5
             }
         ],
-        "schedule": "2026-06-14T10:45:00+00:00"
+        "schedule": 1782271200
     },
-    {
+    "0d44f6ba": {
         "name": "Aeon Origin",
         "internalName": "0d44f6ba",
         "lore": "Things of lost antiquity and impossible futures converge at a single point, entangled in the knotted threads of the Time Valley.",
@@ -757,7 +757,7 @@
         ],
         "schedule": null
     },
-    {
+    "7077eddd": {
         "name": "Bowels of the Roots",
         "internalName": "7077eddd",
         "lore": "Plunge yourself into the burning guts of the corruption, and its destructive forces will come to greet you.",
@@ -806,7 +806,7 @@
         ],
         "schedule": null
     },
-    {
+    "3d6d651f": {
         "name": "Encroaching Reanimation",
         "internalName": "3d6d651f",
         "lore": "Corrupted forces gather to pull the dead from the burning sands.",
@@ -852,7 +852,7 @@
         ],
         "schedule": null
     },
-    {
+    "ff90f901": {
         "name": "Improper Burial Rites",
         "internalName": "ff90f901",
         "lore": "A failure to put the dead to rest oft leads to their grim return. Mummified remains from a civilization lost to time crawl their way out from their sandy graves to lay waste to the desert their kingdom has become.",
@@ -899,7 +899,7 @@
         ],
         "schedule": null
     },
-    {
+    "0b3840c9": {
         "name": "Blood-Encrusted Mastaba",
         "internalName": "0b3840c9",
         "lore": "Excavations to unearth the tombs of the lost empire are a risk to the archeologists performing them. With enough luck, priceless relics telling ancient stories can be uncovered, but with misfortune, you might find that the entombed dead waiting for you to unbury them.",
@@ -949,7 +949,7 @@
         ],
         "schedule": null
     },
-    {
+    "914ac5eb": {
         "name": "Encroaching Conflagration",
         "internalName": "914ac5eb",
         "lore": "Corrupted forces gather to scar the earth with war.",
@@ -994,9 +994,9 @@
                 "spawnRadius": 10
             }
         ],
-        "schedule": null
+        "schedule": 1782271080
     },
-    {
+    "4db055c7": {
         "name": "Failed Hunt",
         "internalName": "4db055c7",
         "lore": "The allure of wealth and pride draws in the foolhardy for what they believe is an easy hunt.",
@@ -1047,7 +1047,7 @@
         ],
         "schedule": null
     },
-    {
+    "324d28be": {
         "name": "Canine Ambush",
         "internalName": "324d28be",
         "lore": "Some legends say that Bob's death has the native wolves of the Nesaak Tundra to blame, and while many would dispute the validity of this fable, there is no denying the sheer ferocity these prowling hunters possess.",
@@ -1130,9 +1130,9 @@
                 "spawnRadius": 16
             }
         ],
-        "schedule": "2026-06-14T10:42:00+00:00"
+        "schedule": null
     },
-    {
+    "58dbb304": {
         "name": "Blazing Combustion",
         "internalName": "58dbb304",
         "lore": "The heat of Corruption is great enough that even earth and stone burns. Some compare the way that the earth is scalded to the point of being seared to a rash, spreading its way across Wynn.",
@@ -1177,9 +1177,9 @@
                 "spawnRadius": 10
             }
         ],
-        "schedule": "2026-06-14T10:41:00+00:00"
+        "schedule": null
     },
-    {
+    "ef2a0ccc": {
         "name": "Lonely Islet",
         "internalName": "ef2a0ccc",
         "lore": "Before the waves were calmed, the ocean was left unexplored for many years. Even now, there are lonely patches of land that remain undiscovered by all but the most savvy sailors.",
@@ -1224,9 +1224,9 @@
                 "spawnRadius": 25
             }
         ],
-        "schedule": "2026-06-14T10:43:00+00:00"
+        "schedule": null
     },
-    {
+    "177c836c": {
         "name": "Encroaching Ablation",
         "internalName": "177c836c",
         "lore": "Corrupted forces gather to thaw Theorick's spell and push further into Nesaak.",
@@ -1271,9 +1271,9 @@
                 "spawnRadius": 20
             }
         ],
-        "schedule": null
+        "schedule": 1782271080
     },
-    {
+    "ee38ecf3": {
         "name": "Resting Grounds",
         "internalName": "ee38ecf3",
         "lore": "Horror that haunts the House of Twain and crawls in from the frozen forests of Nesaak find rest in this cold, dead land.",
@@ -1320,7 +1320,7 @@
         ],
         "schedule": null
     },
-    {
+    "97e0fa5e": {
         "name": "Rogue Wyrmling",
         "internalName": "97e0fa5e",
         "lore": "A child of the Grootslang has gone rogue from its kin, wracked by decay.",
@@ -1387,9 +1387,9 @@
                 "spawnRadius": 12
             }
         ],
-        "schedule": "2026-06-14T10:41:00+00:00"
+        "schedule": 1782271080
     },
-    {
+    "227d4a9e": {
         "name": "Slimy Schism",
         "internalName": "227d4a9e",
         "lore": "Slimes gather to congeal, curdle, and split into new oozes. The acrid smell of their sticky conclave is overpowering.",
@@ -1438,7 +1438,7 @@
         ],
         "schedule": null
     },
-    {
+    "1e9c59ff": {
         "name": "Swashbuckling Brawl",
         "internalName": "1e9c59ff",
         "lore": "Though these pirates are long past their prime, their shambling remains still follow the barked orders of their rotten captain.",
@@ -1490,9 +1490,9 @@
                 "spawnRadius": 7
             }
         ],
-        "schedule": null
+        "schedule": 1782271080
     },
-    {
+    "c1a78dcb": {
         "name": "Desperate Ambush",
         "internalName": "c1a78dcb",
         "lore": "A witch has been sighted in the swamp, toying with forces way beyond her control.",
@@ -1545,7 +1545,7 @@
         ],
         "schedule": null
     },
-    {
+    "466d1628": {
         "name": "A Burning Memory",
         "internalName": "466d1628",
         "lore": "Corruption's grasp is tight around its most powerful assets.",
@@ -1595,7 +1595,7 @@
         ],
         "schedule": null
     },
-    {
+    "79a8f14e": {
         "name": "Encroaching Extinction",
         "internalName": "79a8f14e",
         "lore": "Corrupted forces gather to bring an end to all life.",
@@ -1643,9 +1643,9 @@
                 "spawnRadius": 12
             }
         ],
-        "schedule": null
+        "schedule": 1782271020
     },
-    {
+    "3a308d32": {
         "name": "Light Emissaries",
         "internalName": "3a308d32",
         "lore": "With the encroaching decay, wardens of Light have taken it upon themselves to purge their lands of all foreign things.",
@@ -1692,9 +1692,9 @@
                 "spawnRadius": 12
             }
         ],
-        "schedule": "2026-06-14T10:43:00+00:00"
+        "schedule": null
     },
-    {
+    "81431a09": {
         "name": "Peculiar Grotto",
         "internalName": "81431a09",
         "lore": "Fungal organisms are made wild and vibrant by Light, warping them into sentient, polychromatic growths.",
@@ -1743,7 +1743,7 @@
         ],
         "schedule": null
     },
-    {
+    "c4d54fb2": {
         "name": "Unsettling Encounters",
         "internalName": "c4d54fb2",
         "lore": "From the decay of the earth, new leprous things grow from its rotten carcass.",
@@ -1790,9 +1790,9 @@
                 "spawnRadius": 12
             }
         ],
-        "schedule": null
+        "schedule": 1782271140
     },
-    {
+    "48d5999a": {
         "name": "Visit from Beyond",
         "internalName": "48d5999a",
         "lore": "Emissaries of Darkness seek to incarcerate the damned, and bind their spirits to the world.",
@@ -1842,7 +1842,7 @@
         ],
         "schedule": null
     },
-    {
+    "112e83d4": {
         "name": "Abandoned Sentinels",
         "internalName": "112e83d4",
         "lore": "The old custodians of Gavel now fail to differentiate friend and foe. Some proclaim them to be soldiers of the first men, still fighting a battle long after their creators died.",
@@ -1930,7 +1930,7 @@
         ],
         "schedule": null
     },
-    {
+    "44ed8e15": {
         "name": "Colossi Ingrain",
         "internalName": "44ed8e15",
         "lore": "Ingrained in the earth, fragments of the Colossus wreak havoc in all corners of the crumbling land it oversees.",
@@ -1981,7 +1981,7 @@
         ],
         "schedule": null
     },
-    {
+    "0d86c72b": {
         "name": "Despermech Occupation",
         "internalName": "0d86c72b",
         "lore": "Decrepit machines scrounge for parts to mend themselves and create more of their kind.",
@@ -2031,7 +2031,7 @@
         ],
         "schedule": null
     },
-    {
+    "43cb6b68": {
         "name": "Enraged Eagle",
         "internalName": "43cb6b68",
         "lore": "Territorial birds make explorers who wish to navigate the twisting paths of the Canyon of the Lost's jobs somehow even harder.",
@@ -2086,7 +2086,7 @@
         ],
         "schedule": null
     },
-    {
+    "91e62e1a": {
         "name": "Realmic Antigen",
         "internalName": "91e62e1a",
         "lore": "The Realm's immune response sees all that is unfamiliar as disease to be cleansed.",
@@ -2139,9 +2139,9 @@
                 "spawnRadius": 12
             }
         ],
-        "schedule": "2026-06-14T10:42:00+00:00"
+        "schedule": 1782271320
     },
-    {
+    "0d2a3ba7": {
         "name": "Ruff & Tumble",
         "internalName": "0d2a3ba7",
         "lore": "The constantly shifting walls of The Canyon of the Lost leave the region prone to rockslides, uncovering old creatures of stone that were left slumbering in the earth.",
@@ -2192,7 +2192,7 @@
         ],
         "schedule": null
     },
-    {
+    "f684b1a6": {
         "name": "Territorial Trolls",
         "internalName": "f684b1a6",
         "lore": "With the canyon ever-shifting, bands of Trolls that lay claim to certain regions must constantly migrate to stay within their borders.",
@@ -2279,9 +2279,9 @@
                 "spawnRadius": 13
             }
         ],
-        "schedule": "2026-06-14T10:47:00+00:00"
+        "schedule": null
     },
-    {
+    "319c5cdc": {
         "name": "Bubbling Terrace",
         "internalName": "319c5cdc",
         "lore": "At the fringes of the Molten Heights, uniquely curious creatures form where molten rock and boiling water collide.",
@@ -2328,7 +2328,7 @@
         ],
         "schedule": null
     },
-    {
+    "44b6091b": {
         "name": "Decommissioned War Machines",
         "internalName": "44b6091b",
         "lore": "Old machines built for battle have been repurposed by Antikythera in its campaign for alleged \"peace\".",
@@ -2377,9 +2377,9 @@
                 "spawnRadius": 16
             }
         ],
-        "schedule": "2026-06-14T10:45:00+00:00"
+        "schedule": null
     },
-    {
+    "5ae99426": {
         "name": "Infernal Caldera",
         "internalName": "5ae99426",
         "lore": "Overpowering heat emanates from the top of this volcano, threatening to erupt.",
@@ -2424,9 +2424,9 @@
                 "spawnRadius": 12
             }
         ],
-        "schedule": null
+        "schedule": 1782271260
     },
-    {
+    "6d77275e": {
         "name": "Maar Ashpit",
         "internalName": "6d77275e",
         "lore": "Whatever was once here has been almost entirely reduced to ashes, leaving a small desert of suffocating cremation.",
@@ -2471,7 +2471,7 @@
         ],
         "schedule": null
     },
-    {
+    "a3254864": {
         "name": "Ahms Monuments",
         "internalName": "a3254864",
         "lore": "Some archaic sculptures and effigies have resisted both time and The Fracturing.",
@@ -2518,7 +2518,7 @@
         ],
         "schedule": null
     },
-    {
+    "1f3d66ca": {
         "name": "Shattered Roosts",
         "internalName": "1f3d66ca",
         "lore": "Remains of the Ahms region float high over the void, becoming roosts to avians of all kinds.",
@@ -2563,9 +2563,9 @@
                 "spawnRadius": 20
             }
         ],
-        "schedule": "2026-06-14T10:44:00+00:00"
+        "schedule": 1782271320
     },
-    {
+    "4ebcdc8a": {
         "name": "Incomprehensible Cynosure",
         "internalName": "4ebcdc8a",
         "lore": "Forfeit all reason and succumb to the ineffable things scraping against this world.",
@@ -2632,7 +2632,7 @@
         ],
         "schedule": null
     },
-    {
+    "91f55c50": {
         "name": "All Eyes on Me",
         "internalName": "91f55c50",
         "lore": "The focus of their attention is set upon you.",
@@ -2700,7 +2700,7 @@
         ],
         "schedule": null
     },
-    {
+    "78f4df24": {
         "name": "Monument to Loss",
         "internalName": "78f4df24",
         "lore": "Sit long enough in the valley, and you will watch as reality is eaten away, piece by piece... until there is nothing left.",
@@ -2749,7 +2749,7 @@
         ],
         "schedule": null
     },
-    {
+    "00a06b61": {
         "name": "Shapes in the Dark",
         "internalName": "00a06b61",
         "lore": "Plunge yourself into a darkness darker than darkness, and let unspeakable things reveal themselves to you.",
@@ -2816,7 +2816,7 @@
         ],
         "schedule": null
     },
-    {
+    "e168c466": {
         "name": "Pestilential Downpour",
         "internalName": "e168c466",
         "lore": "Nuclear residue and bile coalesce in the clouds, and then rain down in an acidic shower of flesh-melting fluid. The wastes are cleansed in a torrent of vomit and radioactive effluent.",
@@ -2864,7 +2864,7 @@
         ],
         "schedule": null
     },
-    {
+    "f375604f": {
         "name": "Otherworldly Exhibition",
         "internalName": "f375604f",
         "lore": "Wounds in the world left by indomitable hunger create unseen passageways for strange and impossible things to wriggle their way into reality. The most deranged see beauty in this indescribable merging of existences.",
@@ -2917,7 +2917,7 @@
         ],
         "schedule": null
     },
-    {
+    "c6abe690": {
         "name": "Autumn Poachers",
         "internalName": "c6abe690",
         "lore": "Though most people in the Auburn Forest hold a respect for the nature around them, there are some that have no such reverence.",
@@ -2966,7 +2966,7 @@
         ],
         "schedule": null
     },
-    {
+    "a63b2c02": {
         "name": "Prelude to Annihilation",
         "internalName": "a63b2c02",
         "lore": "Something from the other side roars through the portal with a hatred for all life. Annihilation is coming to the physical plane.",
@@ -3016,7 +3016,7 @@
         ],
         "schedule": null
     },
-    {
+    "855e1c62": {
         "name": "Swampland Squabble",
         "internalName": "855e1c62",
         "lore": "The rumors milling around the bog keep all but the most adventurous and desperate in the Auburn region away from its muddy waters.",
@@ -3065,7 +3065,7 @@
         ],
         "schedule": null
     },
-    {
+    "8e4a4b61": {
         "name": "Karoshi Union",
         "internalName": "8e4a4b61",
         "lore": "Ground under the wheel of infinite production, many industrial workers lose sight of themselves, the world around them, anything but the job before them.",
@@ -3112,9 +3112,9 @@
                 "spawnRadius": 12
             }
         ],
-        "schedule": "2026-06-14T10:45:00+00:00"
+        "schedule": 1782271260
     },
-    {
+    "44b556b8": {
         "name": "Stackpeak Pinnacle",
         "internalName": "44b556b8",
         "lore": "The peaks of Stackpeak reach high above the clouds, where local avians fiercely guard their young.",
@@ -3163,7 +3163,7 @@
         ],
         "schedule": null
     },
-    {
+    "835558fd": {
         "name": "Biohazardous Bloom",
         "internalName": "835558fd",
         "lore": "The pollution of the Roughworks gives rise to mobile colonies of algae, slime, and septic detritus from the waterways. Cleaning it is a disgustingly necessary, and horrifically dangerous job.",
@@ -3212,7 +3212,7 @@
         ],
         "schedule": null
     },
-    {
+    "7d51d09e": {
         "name": "Steel Skirmish",
         "internalName": "7d51d09e",
         "lore": "A massive presence of military might is required to keep watch over such a sprawling cityscape as the Industrial District.",
@@ -3261,7 +3261,7 @@
         ],
         "schedule": null
     },
-    {
+    "4bbc8340": {
         "name": "Apiary Hive",
         "internalName": "4bbc8340",
         "lore": "Symbiosis creates new opportunities for animals and people alike, as regular migrations of wasps and bees can be taken advantage of.",
@@ -3310,7 +3310,7 @@
         ],
         "schedule": null
     },
-    {
+    "82a7dd7a": {
         "name": "Fossil Fighters",
         "internalName": "82a7dd7a",
         "lore": "Saurians of the Mistwoods regularly gather, clashing over food and mates. The Mistwoods clans normally steer clear of these dangerous events, but sometimes the allure of the valuable Saurian parts is too great to ignore.",
@@ -3359,7 +3359,7 @@
         ],
         "schedule": null
     },
-    {
+    "468d25a5": {
         "name": "Tree-Top Cradle",
         "internalName": "468d25a5",
         "lore": "Many birds native to the Highlands are not restricted by established borders like those below, and can often be found roosting amongst the tree-tops of the neighboring Mistwoods.",
@@ -3408,7 +3408,7 @@
         ],
         "schedule": null
     },
-    {
+    "9b87ac78": {
         "name": "Citadel Barracks",
         "internalName": "9b87ac78",
         "lore": "The Gendarme are the Crown's most loyal soldiers, unflinchingly accepting orders. The most dangerous enemy is one unafraid to die for their cause.",
@@ -3457,7 +3457,7 @@
         ],
         "schedule": null
     },
-    {
+    "450d42d1": {
         "name": "Glacial Training",
         "internalName": "450d42d1",
         "lore": "The rigorous training regimen of the Fruman military requires its recruits to be able to survive in even the harshest conditions.",
@@ -3506,7 +3506,7 @@
         ],
         "schedule": null
     },
-    {
+    "5d234863": {
         "name": "Patrolling Soldiers",
         "internalName": "5d234863",
         "lore": "Fruman military patrols are a regular sight in all regions of the province, led by the elite Wings to keep the population safe and in check.",
@@ -3593,7 +3593,7 @@
         ],
         "schedule": null
     },
-    {
+    "686d5e69": {
         "name": "Mole Meet-Up",
         "internalName": "686d5e69",
         "lore": "Mountainous colonies of moles are thought to be responsible for regular avalanches in the snowiest parts of the highlands.",
@@ -3642,7 +3642,7 @@
         ],
         "schedule": null
     },
-    {
+    "892cd4ce": {
         "name": "Royal Alchemists",
         "internalName": "892cd4ce",
         "lore": "The Fruman regime is eager to display its advancements to the citadel's populace in order to ensure its people are not tempted into trying magic.",
@@ -3691,7 +3691,7 @@
         ],
         "schedule": null
     },
-    {
+    "bda68656": {
         "name": "Palace Guards",
         "internalName": "bda68656",
         "lore": "Aelumia's Grand Palace is guarded heavily. Fortunate few get to lay witness to its military parades. To be a rebel within those demonstrations is certain death.",
@@ -3740,4 +3740,4 @@
         ],
         "schedule": null
     }
-]
+}

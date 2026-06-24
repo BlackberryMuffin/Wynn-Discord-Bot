@@ -20,7 +20,7 @@ def write_file_safe(file_name: str, content, encode_json: bool) -> None:
     rename(file_name+".failsafe_measure", file_name)
 
 def read_file(file_name: str, decode_json: bool, *, decoding_fallback: Any=None) -> Any:
-    if not path.exists(file_name):
+    content = path.exists(file_name) and open(file_name, "r", encoding="utf-8").read()
+    if not content:
         return "" if ((not decode_json) or (decoding_fallback is None)) else decoding_fallback
-    content = open(file_name, "r", encoding="utf-8").read()
     return json.loads(content) if decode_json else content
