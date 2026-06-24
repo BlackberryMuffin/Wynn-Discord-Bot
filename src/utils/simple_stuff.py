@@ -3,7 +3,7 @@ from typing import Any, Callable
 
 
 def print_json(data: Any) -> None:
-    print(dumps(data, indent=4))
+    return print(dumps(data, indent=4))
 
 def pretty_wevent(event: dict[str, Any]) -> str:
     return f"{event["name"]}   [{event["level"]}]"

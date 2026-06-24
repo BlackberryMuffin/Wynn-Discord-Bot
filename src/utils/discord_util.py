@@ -4,22 +4,20 @@ from discord import Interaction, app_commands, Message
 from discord.app_commands import Choice
 
 
-def auto_complete(source: dict[str, str] | list[str] | tuple[str] | set[str])\
+def auto_complete(source: dict[Any, str] | list[str] | tuple[str] | set[str])\
         -> Callable[[Interaction, str], Coroutine[Any, Any, list[Choice[str]]]]:
-    print(source)
     """
     A generator function, returning a function to be used for discord command auto-completion.
     The returned function is intended for the use with @app_commands.autocomplete annotations like\n
     - @app_commands.autocomplete(world_event=auto_complete(<object with strings>))
     Args:
-        source (source: dict[str, str] | list[str] | tuple[str] | set[str]:
+        source (source: dict[Any, str] | list[str] | tuple[str] | set[str]:
             The source object to pull options from.
 
             - Simply lists the values as they are for lists, tuples, sets, etc.
             - For dicts, the value-strings are listed with the keys being the actual internal return value
     """
     async def result_function(interaction: Interaction, current: str) -> list[app_commands.Choice[str]]:
-        print(1, source)
         out = []
         if isinstance(source, dict):
             out = [

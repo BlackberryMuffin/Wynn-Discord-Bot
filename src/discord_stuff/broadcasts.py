@@ -5,7 +5,6 @@ from src.static_vars.discord_users import user_list
 
 async def broadcast_world_events_dm(client: MyClient, formatted_wevents: list[FormattedWorldEvent]):
     for user in user_list:
-        print(f"the current user is: {user}")
         if (not user.settings.enabled or not user.settings.we_messages_enabled or
                 not user.settings.enabled_wevents and not user.settings.we_tags):
             continue

@@ -33,7 +33,7 @@ class Tags:
 @dataclass(frozen=True, init=False)
 class User:
     class Settings:
-        __slots__ = ("enabled", "we_messages_enabled", "enabled_wevents", "we_tags")
+        __slots__ = ("enabled", "we_messages_enabled", "we_messages_enabled", "enabled_wevents", "we_tags")
         def __init__(self):
             self.enabled: bool = True
             self.we_messages_enabled: bool = True
@@ -52,7 +52,7 @@ class User:
         def from_dict(self, data: dict[str,Any]):
             if not data: return
             if "enabled" in data: self.enabled: bool =data["enabled"]
-            if "we_messages_enabled" in data: self.we_messages_enabled:bool = data["we_messages_enabled"]
+            if "we_messages_enabled" in data: self.we_messages_enabled: bool =data["we_messages_enabled"]
             if "enabled_wevents" in data: self.enabled_wevents += data["enabled_wevents"]
             if "we_tags" in data: self.we_tags += [Tags.WEventTag.factory(p_min=_min, p_max=_max) for _min, _max in data["we_tags"]]
 

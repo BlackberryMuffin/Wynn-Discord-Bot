@@ -10,6 +10,33 @@ from src.utils.simple_stuff import pretty_wevent, filtered_list_from_dict
 
 
 def init(client: Client, tree: CommandTree):
+    @tree.command(
+        name="toggle_world_event_pings",
+        description="Gets/sets rather you want to receive pings for world events.",
+    )
+    @app_commands.describe(value="enable/disable, leave empty to get current setting.")
+    @app_commands.autocomplete(value=auto_complete(["enable", "disable"]))
+    async def toggle_world_event_pings(interaction: Interaction, value: Optional[str]) -> Any:
+        user: User = get_user(interaction.user.id)
+
+        if value is not None and (type(value) != str or value not in ("enable", "disable")):
+            await respond_to_interaction(interaction=interaction, ephemeral=True, msg=
+                    f"value must be either set to 'enable' or 'disable', or be left empty!"
+            )
+            value = None
+        if value is None:
+            await respond_to_interaction(interaction=interaction, ephemeral=True, msg=
+                    f"Your world event pings are currently turned **{"on" if user.settings.we_messages_enabled else "off"}**."
+            )
+            return
+        value = value == "enable"
+
+        user.settings.we_messages_enabled = value
+        schedule_save_users()
+        await respond_to_interaction(interaction=interaction, ephemeral=True, msg=
+                f"Your world event pings were successfully turned **{"on" if user.settings.we_messages_enabled else "off"}**."
+        )
+
 
     @tree.command(
         name="subscribe_to_world_event",
@@ -19,17 +46,19 @@ def init(client: Client, tree: CommandTree):
     @app_commands.autocomplete(world_event=auto_complete(we_names))
     async def subscribe_to_world_event(interaction: Interaction, world_event: str) -> Any:
         if world_event not in we_names:
-            return await respond_to_interaction(interaction=interaction, ephemeral=True, msg=
+            await respond_to_interaction(interaction=interaction, ephemeral=True, msg=
                 f"# Sorryyyyyy, but I've never heard of a world event called '{world_event}', try again!"
             )
+            return
         user: User = get_user(interaction.user.id)
         if world_event in user.settings.enabled_wevents:
-            return await respond_to_interaction(interaction=interaction, ephemeral=True, msg=
+            await respond_to_interaction(interaction=interaction, ephemeral=True, msg=
                 f"# You were already subscribed to `{we_names[world_event]}` ! :D"
             )
+            return
         user.settings.enabled_wevents.append(world_event)
         schedule_save_users()
-        return await respond_to_interaction(interaction=interaction, ephemeral=True, msg=
+        await respond_to_interaction(interaction=interaction, ephemeral=True, msg=
             f"# Successfully added `{we_names[world_event]}` to your subscriptions! :sparkles:"
         )
 
@@ -41,18 +70,20 @@ def init(client: Client, tree: CommandTree):
     @app_commands.autocomplete(world_event=auto_complete(we_names))
     async def unsubscribe_from_world_event(interaction: Interaction, world_event: str) -> Any:
         if world_event not in we_names:
-            return await respond_to_interaction(interaction=interaction, ephemeral=True, msg=
+            await respond_to_interaction(interaction=interaction, ephemeral=True, msg=
                 f"# Sorryyyyyy, but I've never heard of a world event called '{world_event}', try again!"
             )
+            return
         user: User = get_user(interaction.user.id)
         index: int = next((i for i, v in enumerate(user.settings.enabled_wevents) if v == world_event), None)
         if index is None:
-            return await respond_to_interaction(interaction=interaction, ephemeral=True, msg=
+            await respond_to_interaction(interaction=interaction, ephemeral=True, msg=
                 f"# You were not subscribed to `{we_names[world_event]}` in the first place... :face_with_spiral_eyes:"
             )
+            return
         user.settings.enabled_wevents.pop(index)
         schedule_save_users()
-        return await respond_to_interaction(interaction=interaction, ephemeral=True, msg=
+        await respond_to_interaction(interaction=interaction, ephemeral=True, msg=
                 f"# Successfully removed `{we_names[world_event]}` from your subscriptions! :sparkles:"
         )
 

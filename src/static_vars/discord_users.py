@@ -7,7 +7,7 @@ from src.utils.specific_generics import SpecificGenericList
 
 def load_users() -> list[User]:
     users: list[User] = SpecificGenericList(User)
-    for user in read_file(file_name="shutdown_resistance/discord_users.json", decode_json=True, decoding_fallback=[]):
+    for user in read_file(file_name="resources/shutdown_resistance/discord_users.json", decode_json=True, decoding_fallback=[]):
         new_user = User(uid=user["id"])
         new_user.settings.from_dict(user["settings"])
         users.append(new_user)
@@ -40,7 +40,7 @@ def schedule_save_users() -> None:
 def __save_users() -> None:
     global active, last_save_attempt
     write_file_safe(
-        file_name="shutdown_resistance/discord_users.json",
+        file_name="resources/shutdown_resistance/discord_users.json",
         content=[user.to_dict() for user in user_list],
         encode_json = True
     )

@@ -1,6 +1,6 @@
 import asyncio
 
-from discord import Intents
+from discord import Intents, Embed
 
 from src.discord_stuff import setup_commands
 from src.discord_stuff.custom_client import MyClient as Client
@@ -23,6 +23,7 @@ async def on_ready():
 async def on_message(message):
     if message.author == client.user:
         return
+    await message.channel.send("ssdf", embed=Embed(title="ABC"))
 
 class Stuff:
     class Person:
