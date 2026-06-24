@@ -1,4 +1,4 @@
-from discord import app_commands, Interaction
+from discord import Interaction
 from discord.app_commands import CommandTree
 
 from src.discord_stuff.custom_client import MyClient as Client

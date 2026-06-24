@@ -1,4 +1,4 @@
-from typing import Callable, Any, Coroutine, Awaitable
+from typing import Callable, Any, Coroutine
 
 from discord import Interaction, app_commands, Message
 from discord.app_commands import Choice

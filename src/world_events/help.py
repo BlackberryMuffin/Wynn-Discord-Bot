@@ -2,7 +2,6 @@ from typing import Any
 
 from discord import Embed, Colour
 
-import src.utils.url
 from src.discord_stuff.users import User
 from src.static_vars.word_event_storage import we_images
 from src.utils.url import verify_url
