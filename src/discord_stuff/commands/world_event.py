@@ -79,7 +79,7 @@ def init(client: Client, tree: CommandTree):
         enabled_world_events = [pretty_wevent(event) for event in enabled_world_events]
         await respond_to_interaction(interaction=interaction, msg=
             f"# You're currently subscribed to the world events:\n- {"\n- ".join(enabled_world_events or ["> You are not subscribed to any world events"])}\n\n" +
-            f"# Your active tags are:\n- {"\n- ".join([str(tag) for tag in user.settings.we_tags] or ["> You have no active Tags"])}"
+            f"# Your active tags are:\n1. {"\n1. ".join([str(tag) for tag in user.settings.we_tags] or ["> You have no active Tags"])}"
         )
 
     @tree.command(
@@ -141,11 +141,6 @@ def init(client: Client, tree: CommandTree):
                 f"# All world events:\n- {"\n- ".join(world_events)}"
         )
 
-
-
-
-
-
     @tree.command(
         name="add_world_event_tag",
         description="Add a tag. All events matching any tag will be treated as though they were subscribed."
@@ -159,6 +154,12 @@ def init(client: Client, tree: CommandTree):
             lvl_min: int,
             lvl_max: int
     ) -> None:
+        if lvl_min > lvl_max:
+            await respond_to_interaction(interaction, ephemeral=True, msg=
+                    f"Minimum should not be higher than maximum"
+            )
+            return
+
         user: User = get_user(interaction.user.id)
 
         new_tag = Tags.WEventTag(min=lvl_min, max=lvl_max)
@@ -170,6 +171,7 @@ def init(client: Client, tree: CommandTree):
             )
             return
         user.settings.we_tags.append(new_tag)
+        schedule_save_users()
         await respond_to_interaction(interaction=interaction, ephemeral=True, msg=
                 f"Added world event tag {new_tag}! :head_shaking_vertically: "
         )

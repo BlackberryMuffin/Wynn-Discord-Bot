@@ -2,7 +2,7 @@ from discord import app_commands, Interaction
 from discord.app_commands import CommandTree
 
 from src.discord_stuff.custom_client import MyClient as Client
-from src.static_vars.discord_users import get_user, schedule_save_users, ids, delete_user
+from src.static_vars.discord_users import ids, delete_user
 from src.utils.discord_util import respond_to_interaction
 
 
