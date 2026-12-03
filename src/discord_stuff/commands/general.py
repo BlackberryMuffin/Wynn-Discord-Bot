@@ -16,10 +16,12 @@ def init(client: Client, tree: CommandTree) -> None:
     )
     async def shutdown(interaction: Interaction) -> None:
         if interaction.user.id in ids.values():
-            await respond_to_interaction(interaction=interaction, ephemeral=True, msg=
-                    f"Shutting down now :robot::gun:"
-            )
-            await client.close()
+            try:
+                await respond_to_interaction(interaction=interaction, ephemeral=True, msg=
+                        f"Shutting down now :robot::gun:"
+                )
+            finally:
+                await client.close()
         else:
             await respond_to_interaction(interaction=interaction, ephemeral=True, msg=
                     f"lmao as if. You've been marked UwU"
