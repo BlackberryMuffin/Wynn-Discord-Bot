@@ -1,6 +1,5 @@
 from dataclasses import dataclass
 from typing import Any
-
 from src.utils.specific_generics import SpecificGenericList
 
 class Tags:

@@ -1,26 +1,23 @@
-from os import rename, path, remove
+from os import rename
 from pathlib import Path
-import json
+from json import load, dumps
 from typing import Any
 
 
-def _help_write_file(file_name: str, open_type: str, content: str, encode_json: bool) -> None:
-    open(file_name, open_type, encoding="utf-8").\
-        write(json.dumps(content, indent=4) if encode_json else content)
-
-def write_file(file_name: str, content, encode_json: bool) -> None:
-    exists = path.exists(file_name)
-    if not exists and not path.exists(path.dirname(file_name)):
-        Path(path.dirname(file_name)).mkdir(parents=True, exist_ok=True)
-    _help_write_file(file_name, "w" if exists else "x", content, encode_json)
-
-def write_file_safe(file_name: str, content, encode_json: bool) -> None:
+def write_file_safe(file_name:str, content, encode_json:bool=False):
     write_file(file_name+".failsafe_measure", content, encode_json=encode_json)
-    if path.exists(file_name): remove(file_name)
     rename(file_name+".failsafe_measure", file_name)
 
-def read_file(file_name: str, decode_json: bool, *, decoding_fallback: Any=None) -> Any:
-    content = path.exists(file_name) and open(file_name, "r", encoding="utf-8").read()
-    if not content:
-        return "" if ((not decode_json) or (decoding_fallback is None)) else decoding_fallback
-    return json.loads(content) if decode_json else content
+def read_file(file_name:str, decode_json:bool=False, decoding_fallback:Any=""):
+    if not Path(file_name).exists():
+        return decoding_fallback
+    file = open(file_name, "r", encoding="utf-8")
+    return load(file) if decode_json else file.read()
+
+def write_file(file_name:str, content, encode_json:bool=False):
+    file_path = Path(file_name)
+    if not file_path.parent.exists():
+        file_path.parent.mkdir(parents=True, exist_ok=True)
+    elif not file_path.parent.is_dir():
+        raise Exception(f"Path {file_path.parent} must be a directory, but is not.")
+    open(file_name, "w", encoding="utf-8").write(dumps(content, indent=4) if encode_json else content)
